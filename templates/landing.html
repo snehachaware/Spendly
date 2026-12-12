@@ -96,36 +96,19 @@
     </div>
 </section>
 
-<div class="modal" id="how-it-works-modal" role="dialog" aria-modal="true" aria-labelledby="how-it-works-title" hidden>
+<div class="modal" id="how-it-works-modal" role="dialog" aria-modal="true" aria-label="How Spendly works" hidden>
     <div class="modal-backdrop" data-modal-close></div>
-    <div class="modal-panel">
+    <div class="modal-panel modal-panel-video">
         <button type="button" class="modal-close" aria-label="Close" data-modal-close>&times;</button>
-        <h2 class="modal-title" id="how-it-works-title">How Spendly works</h2>
-        <p class="modal-subtitle">Three simple steps to understand your spending.</p>
-        <ol class="modal-steps">
-            <li class="modal-step">
-                <span class="modal-step-num">1</span>
-                <div>
-                    <h3 class="modal-step-title">Log an expense</h3>
-                    <p class="modal-step-body">Add the amount, category, date and a short note in seconds.</p>
-                </div>
-            </li>
-            <li class="modal-step">
-                <span class="modal-step-num">2</span>
-                <div>
-                    <h3 class="modal-step-title">See your patterns</h3>
-                    <p class="modal-step-body">Category breakdowns and monthly summaries show where your money goes.</p>
-                </div>
-            </li>
-            <li class="modal-step">
-                <span class="modal-step-num">3</span>
-                <div>
-                    <h3 class="modal-step-title">Stay on budget</h3>
-                    <p class="modal-step-body">Filter by any time period and spot overspending before it adds up.</p>
-                </div>
-            </li>
-        </ol>
-        <a href="{{ url_for('register') }}" class="btn-primary modal-cta">Create free account</a>
+        <div class="modal-video">
+            <!-- Placeholder video: replace the ID in data-video-src with your own YouTube video ID. -->
+            <iframe id="how-it-works-video"
+                    title="How Spendly works"
+                    data-video-src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=1&rel=0"
+                    src=""
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen></iframe>
+        </div>
     </div>
 </div>
 
@@ -136,15 +119,19 @@
 (function () {
     var modal = document.getElementById('how-it-works-modal');
     var openBtn = document.getElementById('how-it-works-open');
-    if (!modal || !openBtn) return;
+    var video = document.getElementById('how-it-works-video');
+    if (!modal || !openBtn || !video) return;
 
     function openModal() {
+        video.src = video.getAttribute('data-video-src');
         modal.hidden = false;
         document.body.classList.add('modal-open');
         modal.querySelector('.modal-close').focus();
     }
 
     function closeModal() {
+        // Clearing src unloads the player, which stops the video and its audio.
+        video.src = '';
         modal.hidden = true;
         document.body.classList.remove('modal-open');
         openBtn.focus();

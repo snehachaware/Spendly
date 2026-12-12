@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="legal-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Privacy Policy</h1>
+            <p class="auth-subtitle">Last updated: December 2026</p>
+        </div>
+
+        <div class="legal-card">
+            <section>
+                <h2 class="legal-heading">1. Data We Collect</h2>
+                <p>When you register, we collect your name and email address. When you use Spendly, we store the expense details you enter, such as amounts, categories, dates and descriptions. We do not ask for bank account or card details.</p>
+            </section>
+
+            <section>
+                <h2 class="legal-heading">2. How We Use Your Data</h2>
+                <p>We use your data only to run the service: to sign you in, to save and display your expenses, and to produce the summaries and filters you ask for. We do not sell your data or use it for advertising.</p>
+            </section>
+
+            <section>
+                <h2 class="legal-heading">3. Data Storage</h2>
+                <p>Your data is stored in the Spendly database and kept for as long as your account exists. We take reasonable steps to protect it, but no system is completely secure. You can ask us to delete your account and all of its data at any time.</p>
+            </section>
+
+            <section>
+                <h2 class="legal-heading">4. Third Party Services</h2>
+                <p>Spendly loads fonts from Google Fonts, which means your browser makes requests to Google's servers when you visit the site. We do not share your expense data with any third party. If we add other services in the future, we will update this policy.</p>
+            </section>
+
+            <section>
+                <h2 class="legal-heading">5. Contact Us</h2>
+                <p>If you have questions about this policy or want your data deleted, please contact us at <a class="legal-link" href="mailto:support@spendly.example">support@spendly.example</a>.</p>
+            </section>
+        </div>
+
+        <p class="auth-switch"><a href="{{ url_for('landing') }}">&larr; Back to home</a></p>
+    </div>
+</section>
+
+{% endblock %}
